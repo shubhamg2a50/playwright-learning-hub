@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex QA Automation Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <div class="background-decor">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-logo">
+      <span class="logo-accent">⚡</span> Apex QA Automation Playground
+    </div>
+    <div class="header-actions">
+      <span id="theme-status" class="theme-status-tag">Dark Mode</span>
+      <button id="theme-toggle" class="btn btn-secondary btn-icon" title="Toggle Theme for Visual Regression">
+        🌓 Toggle Theme
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    
+    <!-- MODULE 1: INTERACTIVE FORM & SUBMISSION -->
+    <section class="card module-card" id="form-module">
+      <div class="card-header">
+        <h2>📝 Profile Settings Form</h2>
+        <span class="badge badge-indigo">Form Actions</span>
+      </div>
+      <p class="card-desc">Tests inputs, dropdowns, validations, dynamic success messages, and history lists.</p>
+      
+      <form id="profile-form" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Min 5 characters" required>
+          <span class="error-msg" id="username-error">Username must be at least 5 characters.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+          <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="experience">QA Experience Level</label>
+          <select id="experience" name="experience">
+            <option value="">Select level...</option>
+            <option value="beginner">Beginner (1-2 years)</option>
+            <option value="intermediate">Intermediate (3-5 years)</option>
+            <option value="expert">Expert (5+ years)</option>
+          </select>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="subscribe" name="subscribe">
+            Subscribe to Automation Newsletter
+          </label>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary">Save Profile</button>
+      </form>
+
+      <div id="form-success" class="alert alert-success hidden">
+        <span>✨ Profile saved successfully!</span>
+      </div>
+
+      <div class="history-list-wrapper">
+        <h3>Saved Profiles History</h3>
+        <ul id="profiles-history" class="history-list">
+          <li class="empty-state">No profiles saved yet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 2: DYNAMIC KANBAN BOARD -->
+    <section class="card module-card" id="kanban-module">
+      <div class="card-header">
+        <h2>📋 Dynamic Kanban Board</h2>
+        <span class="badge badge-purple">Async & Drag</span>
+      </div>
+      <p class="card-desc">Tests async addition (simulated network spinners), drag & drop, and item deletions.</p>
+
+      <div class="kanban-input-row">
+        <input type="text" id="task-input" placeholder="Enter new task name..." />
+        <button id="add-task-btn" class="btn btn-purple">Add Task</button>
+      </div>
+      
+      <div id="async-spinner" class="spinner-container hidden">
+        <div class="spinner"></div>
+        <span>Simulating network delay...</span>
+      </div>
+
+      <div class="kanban-board">
+        <div class="kanban-column" id="col-backlog">
+          <h3>Backlog <span class="column-count" id="count-backlog">0</span></h3>
+          <div class="task-list" id="list-backlog" droppable="true">
+            <!-- Initial items will be loaded by JS -->
+          </div>
+        </div>
+
+        <div class="kanban-column" id="col-done">
+          <h3>Done <span class="column-count" id="count-done">0</span></h3>
+          <div class="task-list" id="list-done" droppable="true">
+            <!-- Items drag-dropped here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: API INTEGRATION (MOCK & STUB HUB) -->
+    <section class="card module-card" id="api-module">
+      <div class="card-header">
+        <h2>🌐 Network Interception & API Hub</h2>
+        <span class="badge badge-emerald">Mocking / Route</span>
+      </div>
+      <p class="card-desc">Practice intercepting network calls. Press the button to load user data, or mock the JSON response using Playwright.</p>
+
+      <div class="btn-group">
+        <button id="fetch-user-btn" class="btn btn-emerald">Fetch User Data</button>
+        <button id="trigger-error-btn" class="btn btn-danger">Simulate 500 Error</button>
+      </div>
+
+      <div id="api-loader" class="spinner-container hidden">
+        <div class="spinner green-spinner"></div>
+        <span>Fetching remote user data...</span>
+      </div>
+
+      <div id="user-details-card" class="details-card hidden">
+        <h4 id="user-name">User Name</h4>
+        <p><strong>Email:</strong> <span id="user-email">-</span></p>
+        <p><strong>Company:</strong> <span id="user-company">-</span></p>
+        <p><strong>City:</strong> <span id="user-city">-</span></p>
+      </div>
+
+      <div id="api-error-alert" class="alert alert-danger hidden">
+        <span>❌ API Request Failed. Code: <span id="error-code">500</span>.</span>
+      </div>
+    </section>
+
+    <!-- MODULE 4: MODALS, DIALOGS, COOKIES & TABS -->
+    <section class="card module-card" id="advanced-module">
+      <div class="card-header">
+        <h2>🛠️ Modals, Cookies & Tabs</h2>
+        <span class="badge badge-amber">Popups & Data</span>
+      </div>
+      <p class="card-desc">Learn tab tracking, JS alert dialog traps, and cookie verification.</p>
+
+      <div class="sub-section">
+        <h3>Browser Native Dialogs</h3>
+        <div class="btn-grid">
+          <button id="alert-btn" class="btn btn-outline">Native Alert</button>
+          <button id="confirm-btn" class="btn btn-outline">Native Confirm</button>
+          <button id="prompt-btn" class="btn btn-outline">Native Prompt</button>
+        </div>
+        <p id="dialog-result" class="status-msg">No dialog triggered yet.</p>
+      </div>
+
+      <div class="sub-section">
+        <h3>Cookie Manipulation</h3>
+        <div class="btn-grid">
+          <button id="cookie-set-btn" class="btn btn-amber">Set Cookie</button>
+          <button id="cookie-clear-btn" class="btn btn-danger-outline">Clear Cookie</button>
+        </div>
+        <p id="cookie-status" class="status-msg">Cookie `learning_playwright` is not set.</p>
+      </div>
+
+      <div class="sub-section">
+        <h3>Multi-Tab Orchestration</h3>
+        <p class="card-desc">Clicking this opens a premium guide page in a new browser tab.</p>
+        <a href="new-tab.html" id="open-tab-link" target="_blank" class="btn btn-secondary-outline">
+          📖 Open Guide in New Tab ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM MODAL DIALOG -->
+  <div id="custom-modal" class="modal-overlay hidden">
+    <div class="modal-content card">
+      <div class="card-header">
+        <h3>🔔 Modern Custom Modal</h3>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <p>This is a custom-animated HTML modal dialog. Playwright can interact with this like a standard DOM element because it is part of the webpage rather than native to the browser.</p>
+      <div class="modal-actions">
+        <button id="modal-confirm-btn" class="btn btn-primary">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Playwright + TypeScript Automation Learning Platform &bull; Built by Antigravity</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

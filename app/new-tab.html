@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Automation Guide - Playwright + TypeScript</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guide-container {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 3rem;
+      border-radius: var(--radius);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      backdrop-filter: var(--glass-blur);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .guide-header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent-indigo);
+    }
+    .guide-step {
+      padding: 1rem;
+      border-left: 3px solid var(--accent-purple);
+      background-color: rgba(255,255,255,0.02);
+      border-radius: 0 8px 8px 0;
+    }
+    .guide-step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+    .guide-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="dark-theme">
+  <div class="background-decor">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-logo">
+      <span class="logo-accent">⚡</span> Apex Learning Resources
+    </div>
+    <div class="header-actions">
+      <span class="theme-status-tag">Documentation Page</span>
+    </div>
+  </header>
+
+  <main class="guide-container">
+    <div class="guide-header">
+      <span class="badge badge-indigo">Multi-Tab Target</span>
+      <h1 id="guide-title">Modern Test Automation Guide</h1>
+      <p class="card-desc">Welcome to the multi-tab automation target page! This page represents an external link or a sub-page that opens in a blank browser tab.</p>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid var(--border-color)">
+
+    <div class="guide-step">
+      <h3>🔑 Verified Browser Context</h3>
+      <p id="guide-verification-msg">If you are reading this in a Playwright test, congratulations! You have successfully tracked, intercepted, and commanded a multi-tab browser context. This is a crucial skill for testing OAuth flows, invoice downloads, and external dashboard portals.</p>
+    </div>
+
+    <div class="guide-step">
+      <h3>🎯 Automation Challenge Completed</h3>
+      <p>Test tools traditionally struggled with multi-tab architectures, requiring complex window handles. Playwright abstracts this by providing a unified `context.waitForEvent('page')` API that is fast, resilient, and immune to timing conditions.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 1rem;">
+      <button onclick="window.close()" class="btn btn-primary">Close This Tab</button>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Playwright + TypeScript Learning Hub &bull; Sandbox Page</p>
+  </footer>
+</body>
+</html>

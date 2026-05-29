@@ -1,0 +1,30 @@
+{
+  "name": "playwright-typescript-learning-hub",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Learn modern test automation with Playwright, TypeScript, and a beautiful interactive dashboard.",
+  "main": "index.js",
+  "scripts": {
+    "start-app": "http-server ./app -p 8080",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "testing",
+    "automation",
+    "qa"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/node": "^25.9.1",
+    "http-server": "^14.1.1",
+    "typescript": "^5.4.5",
+    "xlsx": "^0.18.5"
+  }
+}
